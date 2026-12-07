@@ -1,10 +1,10 @@
-from fastapi.testclient import TestClient  # Faux client HTTP, sans serveur ni port
+from fastapi.testclient import TestClient  # faux client HTTP, sans serveur ni port
 from app import app
 
 client = TestClient(app)
 
 
-# ===== 1. Définir un client type, réutilisé par plusieurs tests =====
+# Un client type, réutilisé par plusieurs tests
 CLIENT = {
     "age": 35,
     "salaire": 2500,
@@ -14,7 +14,9 @@ CLIENT = {
 }
 
 
-# ===== 2. Tester la route /health =====
+# Chaque fonction test_... est lancée par pytest.
+# assert : si la condition est fausse, le test échoue et le pipeline devient rouge.
+
 def test_health():
     reponse = client.get("/health")
 
@@ -22,7 +24,6 @@ def test_health():
     assert reponse.json() == {"status": "ok"}
 
 
-# ===== 3. Tester la prédiction d'un client à risque =====
 def test_client_a_risque_part():
     reponse = client.post("/predict", json=CLIENT)
 
@@ -30,7 +31,6 @@ def test_client_a_risque_part():
     assert reponse.json()["churn"] == 1
 
 
-# ===== 4. Tester la prédiction d'un client fidèle =====
 def test_client_fidele_reste():
     fidele = dict(
         CLIENT,
@@ -44,7 +44,6 @@ def test_client_fidele_reste():
     assert reponse.json()["churn"] == 0
 
 
-# ===== 5. Tester le refus des données invalides =====
 def test_donnee_invalide_refusee():
     reponse = client.post(
         "/predict",
