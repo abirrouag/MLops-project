@@ -1,0 +1,16 @@
+mlops-project/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── model/
+│   └── churn_model.joblib
+│
+├── app.py
+├── train_ci.py
+├── test_ci.py
+├── churn_data.csv
+├── Dockerfile
+├── requirements.txt
+└── requirements-dev.txt
